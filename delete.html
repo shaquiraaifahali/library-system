@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Book - Library Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Delete Book</h1>
+    <p><a href="index.html">Cancel</a></p>
+
+    <div id="content"></div>
+
+    <script src="app.js"></script>
+    <script>
+      const content = document.getElementById("content");
+      const id = getQueryId();
+      const record = id ? getBookById(id) : null;
+
+      if (!record) {
+        const p = document.createElement("p");
+        p.textContent = "Record not found.";
+        content.appendChild(p);
+      } else {
+        const intro = document.createElement("p");
+        intro.textContent = "Confirm deletion of the following book:";
+
+        const info = document.createElement("p");
+        const titleLabel = document.createElement("strong");
+        titleLabel.textContent = "Title: ";
+        const authorLabel = document.createElement("strong");
+        authorLabel.textContent = "Author: ";
+
+        info.append(
+          titleLabel,
+          document.createTextNode(record.title),
+          document.createElement("br"),
+          authorLabel,
+          document.createTextNode(record.author),
+        );
+
+        const form = document.createElement("form");
+        const btn = document.createElement("button");
+        btn.type = "submit";
+        btn.textContent = "Confirm Delete";
+
+        const cancel = document.createElement("a");
+        cancel.href = "index.html";
+        cancel.textContent = "Cancel";
+        cancel.style.marginLeft = "8px";
+
+        form.append(btn, cancel);
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const updated = getBooks().filter((b) => b.id !== record.id);
+          saveBooks(updated);
+          window.location.href = "index.html";
+        });
+
+        content.append(intro, info, form);
+      }
+    </script>
+  </body>
+</html>

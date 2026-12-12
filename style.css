@@ -1,0 +1,163 @@
+:root {
+  --sky-bg: #f0f9ff;
+  --sky-surface: #ffffff;
+  --sky-primary: #0284c7;
+  --sky-primary-hover: #0369a1;
+  --sky-light: #e0f2fe;
+  --sky-border: #bae6fd;
+  --sky-text: #0c4a6e;
+  --sky-muted: #475569;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 24px;
+  line-height: 1.5;
+  background-color: var(--sky-bg);
+  color: var(--sky-text);
+}
+
+h1 {
+  color: var(--sky-primary-hover);
+  border-bottom: 2px solid var(--sky-border);
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+a {
+  color: var(--sky-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--sky-primary-hover);
+  text-decoration: underline;
+}
+
+.cancel-link {
+  margin-left: 8px;
+}
+
+.toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-primary,
+button {
+  background-color: var(--sky-primary);
+  color: #ffffff;
+  border: 1px solid var(--sky-primary);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn-primary:hover,
+button:hover {
+  background-color: var(--sky-primary-hover);
+  border-color: var(--sky-primary-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#btn-reset {
+  background-color: var(--sky-surface);
+  color: var(--sky-primary);
+  border: 1px solid var(--sky-primary);
+}
+
+#btn-reset:hover {
+  background-color: var(--sky-light);
+  color: var(--sky-primary-hover);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background-color: var(--sky-surface);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+}
+
+th,
+td {
+  border: 1px solid var(--sky-border);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--sky-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fcff;
+}
+
+tbody tr:hover {
+  background-color: var(--sky-light);
+}
+
+form {
+  background-color: var(--sky-surface);
+  padding: 20px;
+  border: 1px solid var(--sky-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  color: var(--sky-text);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--sky-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--sky-text);
+  font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--sky-primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.errors {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 10px 16px 10px 32px;
+  margin-bottom: 16px;
+}

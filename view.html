@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Book - Library Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>View Book</h1>
+    <p><a href="index.html">Back</a></p>
+
+    <div id="content"></div>
+
+    <script src="app.js"></script>
+    <script>
+      const content = document.getElementById("content");
+      const id = getQueryId();
+      const record = id ? getBookById(id) : null;
+
+      if (!record) {
+        const p = document.createElement("p");
+        p.textContent = "Record not found.";
+        content.appendChild(p);
+      } else {
+        const table = document.createElement("table");
+        const tbody = document.createElement("tbody");
+
+        const fields = [
+          ["ID", String(record.id)],
+          ["Title", record.title],
+          ["Author", record.author],
+          ["Category", record.category],
+          ["Copies", String(record.copies)],
+        ];
+
+        fields.forEach(([label, value]) => {
+          const tr = document.createElement("tr");
+
+          const th = document.createElement("th");
+          th.textContent = label;
+          th.style.width = "160px";
+
+          const td = document.createElement("td");
+          td.textContent = value;
+
+          tr.append(th, td);
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+
+        const actions = document.createElement("p");
+        actions.style.marginTop = "16px";
+        const encodedId = encodeURIComponent(String(record.id));
+
+        const editLink = document.createElement("a");
+        editLink.href = `edit.html?id=${encodedId}`;
+        editLink.textContent = "Edit";
+
+        const deleteLink = document.createElement("a");
+        deleteLink.href = `delete.html?id=${encodedId}`;
+        deleteLink.textContent = "Delete";
+
+        actions.append(editLink, " | ", deleteLink);
+
+        content.append(table, actions);
+      }
+    </script>
+  </body>
+</html>

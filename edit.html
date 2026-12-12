@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Book - Library Information System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Edit Book</h1>
+    <p><a href="index.html">Back</a></p>
+
+    <div id="not-found" hidden>
+      <p>Record not found.</p>
+    </div>
+
+    <div id="edit-section" hidden>
+      <ul id="error-list" class="errors" hidden></ul>
+
+      <form id="edit-form" novalidate>
+        <input type="hidden" id="id" name="id" />
+        <div class="form-group">
+          <label for="title">Title:</label><br />
+          <input type="text" id="title" name="title" maxlength="150" required />
+        </div>
+        <div class="form-group">
+          <label for="author">Author:</label><br />
+          <input
+            type="text"
+            id="author"
+            name="author"
+            maxlength="100"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="category">Category:</label><br />
+          <input
+            type="text"
+            id="category"
+            name="category"
+            maxlength="50"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="copies">Copies:</label><br />
+          <input
+            type="number"
+            id="copies"
+            name="copies"
+            min="0"
+            step="1"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <button type="submit">Update</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      const id = getQueryId();
+      const record = id ? getBookById(id) : null;
+
+      if (!record) {
+        document.getElementById("not-found").hidden = false;
+      } else {
+        document.getElementById("edit-section").hidden = false;
+        document.getElementById("id").value = String(record.id);
+        document.getElementById("title").value = record.title;
+        document.getElementById("author").value = record.author;
+        document.getElementById("category").value = record.category;
+        document.getElementById("copies").value = String(record.copies);
+
+        const form = document.getElementById("edit-form");
+        const errorList = document.getElementById("error-list");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const values = {
+            title: document.getElementById("title").value.trim(),
+            author: document.getElementById("author").value.trim(),
+            category: document.getElementById("category").value.trim(),
+            copies: document.getElementById("copies").value.trim(),
+          };
+
+          const errors = validateBook(values);
+          if (errors.length > 0) {
+            renderErrors(errorList, errors);
+            return;
+          }
+
+          const books = getBooks();
+          const index = books.findIndex((b) => b.id === record.id);
+          if (index === -1) {
+            document.getElementById("edit-section").hidden = true;
+            document.getElementById("not-found").hidden = false;
+            return;
+          }
+
+          books[index] = {
+            id: record.id,
+            title: values.title,
+            author: values.author,
+            category: values.category,
+            copies: parseInt(values.copies, 10),
+          };
+
+          saveBooks(books);
+          window.location.href = "index.html";
+        });
+      }
+    </script>
+  </body>
+</html>
